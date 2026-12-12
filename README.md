@@ -2,7 +2,7 @@
 
 PostgreSQL 17 · pgAdmin 4 · database name: `sql_class`
 
-Files are added class by class. **Classes 1 to 3 are here now.**
+Files are added class by class. **Classes 1 to 4 are here now.**
 
 ## Download everything
 
@@ -21,6 +21,7 @@ Click the green **Code** button at the top of this page, then **Download ZIP**. 
 | `notes/SQL_NOTES_INTRODUCTION.pdf` | Class 1. Why a database and not a file; tables, rows, columns and the primary key; what SQL is and who uses it; installing PostgreSQL 17 and pgAdmin 4 screen by screen; connecting; creating the `sql_class` database; opening the Query Tool; what to do when the installation or the connection fails. 8 check-yourself questions with answers. |
 | `notes/SQL_NOTES_BASIC_QUERIES_DDL.pdf` | Class 2. Running the setup file; `SELECT` (every column, chosen columns, what matters when you type); `AS`, `DISTINCT`, arithmetic in a column, joining text; `CREATE TABLE` and `INSERT`; `ALTER TABLE` (add, rename, drop a column); `TRUNCATE` and `DROP TABLE`; error messages and what they mean. 10 practice tasks with answers. |
 | `notes/SQL_NOTES_DATA_TYPES.pdf` | Class 3. What a column's type is for; text (`VARCHAR`, `TEXT`, `CHAR`); whole numbers and exact decimals (`INT`, `NUMERIC`, `ROUND`); yes-or-no columns (`BOOLEAN`, `NOT`); dates (`DATE`, `TIMESTAMP`, `CURRENT_DATE`, adding and subtracting days); converting between types with `::` and `CAST`; a table for choosing a type; the errors each type gives. 15 practice tasks with answers. |
+| `notes/SQL_NOTES_CONSTRAINTS_KEYS.pdf` | Class 4. Why types alone do not keep a table correct; `NOT NULL`; `UNIQUE`; `CHECK` and the comparison signs; `PRIMARY KEY`; `FOREIGN KEY` with `REFERENCES`, parent and child tables; adding a constraint with `ALTER TABLE … ADD`, or writing it inside `CREATE TABLE`; how to read the message each constraint gives. 15 practice tasks with answers. |
 
 ## Class by class
 
@@ -29,6 +30,7 @@ Click the green **Code** button at the top of this page, then **Download ZIP**. 
 | 1 | What a database is; tables, rows and columns; what SQL is; installing PostgreSQL and pgAdmin; the `sql_class` database; opening the Query Tool | None. No SQL is typed in this class | None | `SQL_NOTES_INTRODUCTION.pdf` |
 | 2 | `SELECT *`, chosen columns, `AS`, `DISTINCT`, arithmetic, joining text; `CREATE TABLE`, `INSERT`, `ALTER TABLE`, `TRUNCATE`, `DROP TABLE` | `setup/class2_setup.sql` | `snippets/class2_inclass_snippets.sql` | `SQL_NOTES_BASIC_QUERIES_DDL.pdf` |
 | 3 | Data types: `VARCHAR`, `TEXT`, `INT`, `NUMERIC`, `BOOLEAN`, `DATE`, `TIMESTAMP`; `LENGTH`, `ROUND`, `NOT`, `CURRENT_DATE`, `NOW()`; casting with `::` and `CAST` | `setup/class3_setup.sql` | `snippets/class3_inclass_snippets.sql` | `SQL_NOTES_DATA_TYPES.pdf` |
+| 4 | Constraints: `NOT NULL`, `UNIQUE`, `CHECK`, `PRIMARY KEY`, `FOREIGN KEY` (`REFERENCES`); `ALTER TABLE … ADD` | `setup/class4_setup.sql` | `snippets/class4_inclass_snippets.sql` | `SQL_NOTES_CONSTRAINTS_KEYS.pdf` |
 
 ## Building the practice tables
 
@@ -36,11 +38,11 @@ Do this before you practise a class, and again whenever your tables are in a mes
 
 1. Install PostgreSQL 17 and pgAdmin 4, connect, and create the `sql_class` database. The class 1 notes take you through each step.
 2. In pgAdmin's left panel select `sql_class`, then open **Tools → Query Tool**. The title of the tab must begin with `sql_class`.
-3. In the Query Tool, use the folder icon (**Open File**) to open the setup file whose number matches the class: `setup/class2_setup.sql` for class 2, `setup/class3_setup.sql` for class 3. You can also open the file in Notepad, copy all of it, and paste it into the Query Tool.
-4. Press **F5**. The Data Output tab should show `students_loaded` = 8.
-5. Right-click **Tables** and choose **Refresh**. The `students` table is listed.
+3. In the Query Tool, use the folder icon (**Open File**) to open the setup file whose number matches the class, for example `setup/class4_setup.sql` for class 4. You can also open the file in Notepad, copy all of it, and paste it into the Query Tool.
+4. Press **F5**. One small answer appears under Data Output: `students_loaded`, with the value 8. From class 4 on there is a second figure next to it, `courses_loaded`, with the value 4.
+5. Right-click **Tables** and choose **Refresh**. The `students` table is listed, and from class 4 on the `courses` table as well.
 
-Every setup file builds the small `students` table (8 rows) and removes the tables that are created during its class, so the class always begins from the same state. You can run a setup file any number of times.
+Every setup file builds the small `students` table (8 rows) and removes the tables that are created during its class, so the class always begins from the same state. The class 4 setup also builds the `courses` table as it was at the end of class 3. You can run a setup file any number of times.
 
 ## Working through a class file
 
@@ -52,7 +54,9 @@ Every setup file builds the small `students` table (8 rows) and removes the tabl
 Go through a file in order, because later statements use what earlier ones created.
 
 - **Class 2.** Part C creates a `courses` table that Parts D and E then change and delete. The last statement of Part E is **meant to fail**: it asks for a table that was deleted one statement earlier.
-- **Class 3.** Statements A3 and A4 create a new `courses` table, and everything after them reads it. Seven statements in Parts A to F are **meant to fail**. Each one offers PostgreSQL a value of the wrong type, and the error message is the point of the exercise. They are marked MEANT TO FAIL in the file. The file ends with the answers to the practice tasks in the notes.
+- **Class 3.** Statements A3 and A4 create a new `courses` table, and everything after them reads it. Seven statements in Parts A to F are **meant to fail**. Each one offers PostgreSQL a value of the wrong type, and the error message is the point of the exercise.
+- **Class 4.** In Part A, four wrong rows are accepted; that is the problem the class deals with. Part B starts again with a clean `courses` table, and constraints are added to it one at a time. Eleven statements in Parts A to F are **meant to fail**, each stopped by a constraint. Part F creates a third table, `enrollments`. At the bottom of the file, under the heading CATCH-UP, there are four statements for repairing the tables. They can be run at any point.
+- Statements that are meant to fail are marked MEANT TO FAIL in the files. From class 3 on, each class file also holds the answers to the practice tasks in the notes.
 - **Part O**, where a file has one, is optional extra practice.
 
 ## Three rules for pgAdmin
@@ -70,9 +74,11 @@ Go through a file in order, because later statements use what earlier ones creat
 | `relation "courses" already exists` | The table was created earlier. Carry on, or run the setup file and create it again |
 | `relation "courses" does not exist` at the end of class 2 | Expected. The table was deleted one statement earlier, and this error is the proof |
 | `relation "courses" does not exist` in class 3 | The table has not been created since the setup file was last run. Run statements A3 and A4 of the class 3 file |
-| A red error on a class 3 statement marked MEANT TO FAIL | Expected. Section 9 of the class 3 notes lists all seven messages |
-| A course with `course_id` 9 in class 3 | A statement that should have failed was typed differently and was accepted. Run `setup/class3_setup.sql`, then A3 and A4 again |
+| A red error on a statement marked MEANT TO FAIL | Expected. The class 3 notes (section 9) and the class 4 notes (section 9) list these messages |
+| A course with `course_id` 9 | A statement that should have failed was typed differently and was accepted. Class 3: run `setup/class3_setup.sql`, then A3 and A4 again. Class 4: run the CATCH-UP block at the end of the class 4 file |
 | In class 3, `days_to_go` differs from the notes | Expected. It counts from today's date, so it changes every day |
-| Another red error message | See section 7 of the class 2 notes, or section 9 of the class 3 notes |
+| In class 4, a statement that adds a constraint answers `could not create unique index` or `is violated by some row` | The table holds rows that break the constraint. Run the CATCH-UP block at the end of the class 4 file |
+| In class 4, creating `enrollments` answers `there is no unique constraint matching given keys` | `courses` has no primary key yet. Run statement E1 of the class 4 file, then F1 again |
+| Another red error message | See section 7 of the class 2 notes, section 9 of the class 3 notes, or section 9 of the class 4 notes |
 | Nothing seems to happen after F5 | Look at the **Data Output** tab. The Messages tab only reports the status |
 | An answer differs from its `Expect:` line | Run the setup file to put the tables back, then run that part of the class file again from its first statement |
