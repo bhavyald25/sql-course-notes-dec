@@ -2,7 +2,7 @@
 
 PostgreSQL 17 · pgAdmin 4 · database name: `sql_class`
 
-Files are added class by class. **Classes 1 to 8 are here now.**
+Files are added class by class. **Classes 1 to 9 are here now.**
 
 ## Download everything
 
@@ -26,6 +26,7 @@ Click the green **Code** button at the top of this page, then **Download ZIP**. 
 | `notes/SQL_NOTES_AGGREGATES_GROUPING.pdf` | Class 6. Answers that are figures: counting rows, values and different values with `COUNT`; `SUM`, `MIN`, `MAX` and `AVG` (with `ROUND`); how these functions deal with a missing value. A figure for every group with `GROUP BY`. `WHERE` in front of the grouping and `ORDER BY` behind it. Conditions on groups with `HAVING`, and how `HAVING` differs from `WHERE`. The messages PostgreSQL gives when a grouped query is written wrongly. 15 practice tasks with answers. |
 | `notes/SQL_NOTES_CONDITIONAL_LOGIC.pdf` | Class 7. One query with all seven parts of a `SELECT`, and the sequence in which PostgreSQL deals with them. Then columns that a query produces itself: arithmetic in the `SELECT` list (`+`, `-`, `*`, `/`, `%`); a label chosen with `CASE`, `WHEN`, `THEN`, `ELSE` and `END`; a replacement for a missing value with `COALESCE`; text that is joined, or changed with `UPPER`, `LOWER`, `LEFT` and `LENGTH`. What a missing value does to each kind of column. The messages PostgreSQL gives when such a column is written wrongly. 15 practice tasks with answers. |
 | `notes/SQL_NOTES_JOINS_FOUNDATIONS.pdf` | Class 8. Why a name is stored in one table and referred to by number in another. `JOIN` and `ON`: joining two tables, choosing columns from both, qualified names and table aliases. What an inner join returns: repeated rows, missing rows, and what a join condition on the wrong columns does. Joining three tables. `WHERE`, `GROUP BY` and `ORDER BY` on joined rows. A first look at `LEFT JOIN` and at finding the rows that have no match. The messages PostgreSQL gives when a join is written wrongly. 15 practice tasks with answers. |
+| `notes/SQL_NOTES_JOINS_ADVANCED.pdf` | Class 9. `LEFT JOIN` from its first statement: returning the rows that have no match, finding them with `IS NULL`, counts that include 0, and the place for a condition on the second table (`ON` or `WHERE`). `RIGHT JOIN` as its mirror image. `FULL JOIN`, shown on the new `trainers` table. A table joined to itself under two aliases. The messages PostgreSQL gives when an outer join or a self join is written wrongly. 15 practice tasks with answers. |
 
 ## Class by class
 
@@ -39,6 +40,7 @@ Click the green **Code** button at the top of this page, then **Download ZIP**. 
 | 6 | Aggregate functions and grouping: `COUNT`, `SUM`, `MIN`, `MAX`, `AVG`; `GROUP BY`; `WHERE` and `ORDER BY` in a grouped query; `HAVING` | `setup/class6_setup.sql` | `snippets/class6_inclass_snippets.sql` | `SQL_NOTES_AGGREGATES_GROUPING.pdf` |
 | 7 | Conditional logic and derived columns: a `SELECT` with all seven parts; arithmetic columns and `%`; `CASE` with `WHEN`, `THEN`, `ELSE`, `END`; `COALESCE`; joining text, `UPPER`, `LOWER`, `LEFT` | `setup/class7_setup.sql` | `snippets/class7_inclass_snippets.sql` | `SQL_NOTES_CONDITIONAL_LOGIC.pdf` |
 | 8 | Joins, part 1: `JOIN` and `ON` with two and with three tables; table aliases; `INNER JOIN`; joins with `WHERE`, `GROUP BY` and `ORDER BY`; a first look at `LEFT JOIN` | `setup/class8_setup.sql` | `snippets/class8_inclass_snippets.sql` | `SQL_NOTES_JOINS_FOUNDATIONS.pdf` |
+| 9 | Joins, part 2: `LEFT JOIN` in full; `RIGHT JOIN`; `FULL JOIN`; a condition in `ON` or in `WHERE`; a table joined to itself | `setup/class9_setup.sql` | `snippets/class9_inclass_snippets.sql` | `SQL_NOTES_JOINS_ADVANCED.pdf` |
 
 ## Building the practice tables
 
@@ -46,7 +48,7 @@ Do this before you practise a class, and again whenever your tables are in a mes
 
 1. Install PostgreSQL 17 and pgAdmin 4, connect, and create the `sql_class` database. The class 1 notes take you through each step.
 2. In pgAdmin's left panel select `sql_class`, then open **Tools → Query Tool**. The title of the tab must begin with `sql_class`.
-3. In the Query Tool, use the folder icon (**Open File**) to open the setup file whose number matches the class, for example `setup/class8_setup.sql` for class 8. You can also open the file in Notepad, copy all of it, and paste it into the Query Tool.
+3. In the Query Tool, use the folder icon (**Open File**) to open the setup file whose number matches the class, for example `setup/class9_setup.sql` for class 9. You can also open the file in Notepad, copy all of it, and paste it into the Query Tool.
 4. Press **F5**. One small answer appears under Data Output. It counts the rows that were loaded, and the table below says what it should show.
 5. Right-click **Tables** and choose **Refresh**. The tables that the setup built are listed.
 
@@ -55,6 +57,7 @@ Do this before you practise a class, and again whenever your tables are in a mes
 | `class2_setup.sql`, `class3_setup.sql` | `students` (8 rows) | `students_loaded` 8 |
 | `class4_setup.sql` | `students` (8 rows), `courses` (4 rows, as at the end of class 3) | `students_loaded` 8, `courses_loaded` 4 |
 | `class5_setup.sql`, `class6_setup.sql`, `class7_setup.sql`, `class8_setup.sql` | `students` (12 rows; the columns `marks` and `joined_on` are new in class 5), `courses` (5 rows), `enrollments` (5 rows) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5 |
+| `class9_setup.sql` | The three tables of the line above, unchanged, and `trainers` (6 rows; new in class 9) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5, `trainers_loaded` 6 |
 
 Every setup file first removes what earlier classes or earlier attempts left behind, so a class always begins from the same state. You can run a setup file any number of times.
 
@@ -74,6 +77,7 @@ Go through a file in order, because later statements use what earlier ones creat
 - **Class 6.** Parts A to E consist of `SELECT` statements again, so no table is changed and the order is free. Many of the answers have a single row. The figure is the value in the grid, and "1 row" only tells you the size of the answer. An answer with one line per group may show its lines in another sequence than the `Expect:` line, unless the statement ends with an `ORDER BY`. Two statements are **meant to fail**, C1 and E1. The statement that follows each of them is the correct form.
 - **Class 7.** Once more Parts A to F hold nothing but `SELECT` statements. The columns they add are found in the answers only, so the tables stay as the setup built them. If your tables from class 6 are intact, you can leave the setup out. Part A finishes class 6. B2 and D2 are **meant to fail**. C2 and E5 carry the mark TRAP: PostgreSQL accepts them, and their answer has a single line that ought to read differently. In all four cases the next statement is the repaired form.
 - **Class 8.** Parts A to F are `SELECT` statements again, most of them on two or three tables at once, and no table is changed. B3 is **meant to fail**, and B4 is its correct form. C2 carries the mark TRAP: it is accepted, and four of its five lines show a name that does not belong there. C3 is the repaired form. An answer whose statement has no `ORDER BY` may list its lines in another sequence than the `Expect:` line.
+- **Class 9.** Run the setup for this class even when your tables are intact. It adds a fourth table, `trainers`, which Parts D and E read. Parts A to E are `SELECT` statements and change nothing. Parts A and B take `LEFT JOIN` from its beginning, and A2 and A3 are statements F1 and F2 of the class 8 file once more. E2 is **meant to fail**, and E3 is its correct form. B1 and B3 carry the mark TRAP: each is accepted and answers another question than the one that was put. B2 and B4 are the repaired forms.
 - Statements that are meant to fail are marked MEANT TO FAIL in the files. From class 3 on, each class file also holds the answers to the practice tasks in the notes.
 - **Part O**, where a file has one, is optional extra practice.
 
@@ -92,7 +96,7 @@ Go through a file in order, because later statements use what earlier ones creat
 | `relation "courses" already exists` | The table was created earlier. Carry on, or run the setup file and create it again |
 | `relation "courses" does not exist` at the end of class 2 | Expected. The table was deleted one statement earlier, and this error is the proof |
 | `relation "courses" does not exist` in class 3 | The table has not been created since the setup file was last run. Run statements A3 and A4 of the class 3 file |
-| A red error on a statement marked MEANT TO FAIL | Expected. The class 3 notes (section 9), the class 4 notes (section 9), the class 6 notes (section 8) and the notes of classes 7 and 8 (section 9) list these messages |
+| A red error on a statement marked MEANT TO FAIL | Expected. The class 3 notes (section 9), the class 4 notes (section 9), the notes of classes 6 and 9 (section 8) and the notes of classes 7 and 8 (section 9) list these messages |
 | A course with `course_id` 9 | A statement that should have failed was typed differently and was accepted. Class 3: run `setup/class3_setup.sql`, then A3 and A4 again. Class 4: run the CATCH-UP block at the end of the class 4 file |
 | In class 3, `days_to_go` differs from the notes | Expected. It counts from today's date, so it changes every day |
 | In class 4, a statement that adds a constraint answers `could not create unique index` or `is violated by some row` | The table holds rows that break the constraint. Run the CATCH-UP block at the end of the class 4 file |
@@ -108,6 +112,10 @@ Go through a file in order, because later statements use what earlier ones creat
 | In class 8, `column reference "student_id" is ambiguous` on a statement that is not marked MEANT TO FAIL | Two of the joined tables have a column of that name. Write the table or its alias in front of it: `s.student_id` |
 | In class 8, a join answers with 5 rows and 4 columns, or with `column "student_name" does not exist` | Only the first line of the statement was selected. Select every line, down to the semicolon |
 | In class 8, a student is listed twice, or a student or a course is not listed at all | Expected. An inner join returns one line for every match. Anu has two enrollments, and eight students and two courses have none |
-| Another red error message | See section 7 of the class 2 notes, section 9 of the notes for class 3, 4, 5, 7 or 8, or section 8 of the class 6 notes |
+| In class 9, `relation "trainers" does not exist`, or the setup answer has three figures | The setup of an earlier class was run. Run `setup/class9_setup.sql`. Its answer has four figures, and the last one is 6 |
+| In class 9, a `LEFT JOIN` returns only rows that have a match | Either the table whose rows should all appear is named second, or a `WHERE` tests a column of the second table. Sections 2 and 3 of the class 9 notes deal with both |
+| In class 9, a count shows 1 where 0 was expected | `COUNT(*)` also counts the row that a `LEFT JOIN` adds for a row without a match. Put a column of the second table between the brackets |
+| In class 9, `table name … specified more than once` or `column reference … is ambiguous` when a table is joined to itself | The two uses of the table need two different aliases, and every column needs one of them in front |
+| Another red error message | See section 7 of the class 2 notes, section 9 of the notes for class 3, 4, 5, 7 or 8, or section 8 of the notes for class 6 or 9 |
 | Nothing seems to happen after F5 | Look at the **Data Output** tab. The Messages tab only reports the status |
 | An answer differs from its `Expect:` line | Run the setup file to put the tables back, then run that part of the class file again from its first statement |
