@@ -2,7 +2,7 @@
 
 PostgreSQL 17 · pgAdmin 4 · database name: `sql_class`
 
-Files are added class by class. **Classes 1 to 10 are here now.**
+Files are added class by class. **Classes 1 to 12 are here now.**
 
 ## Download everything
 
@@ -28,6 +28,8 @@ Click the green **Code** button at the top of this page, then **Download ZIP**. 
 | `notes/SQL_NOTES_JOINS_FOUNDATIONS.pdf` | Class 8. Why a name is stored in one table and referred to by number in another. `JOIN` and `ON`: joining two tables, choosing columns from both, qualified names and table aliases. What an inner join returns: repeated rows, missing rows, and what a join condition on the wrong columns does. Joining three tables. `WHERE`, `GROUP BY` and `ORDER BY` on joined rows. A first look at `LEFT JOIN` and at finding the rows that have no match. The messages PostgreSQL gives when a join is written wrongly. 15 practice tasks with answers. |
 | `notes/SQL_NOTES_JOINS_ADVANCED.pdf` | Class 9. `LEFT JOIN` from its first statement: returning the rows that have no match, finding them with `IS NULL`, counts that include 0, and the place for a condition on the second table (`ON` or `WHERE`). `RIGHT JOIN` as its mirror image. `FULL JOIN`, shown on the new `trainers` table. A table joined to itself under two aliases. The messages PostgreSQL gives when an outer join or a self join is written wrongly. 15 practice tasks with answers. |
 | `notes/SQL_NOTES_CROSS_JOIN_SET_OPERATIONS.pdf` | Class 10. `CROSS JOIN`: every row of one table combined with every row of another, and the size of such a result. A join that becomes a cross join through a slip in its condition. One result under another with `UNION ALL` and `UNION`, and what happens to duplicates. What two queries must have in common before their results can be combined. Common rows and remaining rows with `INTERSECT` and `EXCEPT`. The messages PostgreSQL gives when two results do not fit together. 15 practice tasks with answers. |
+| `notes/SQL_NOTES_SUBQUERIES_PART_1.pdf` | Class 11. A query in brackets inside the `WHERE` of another query, and the three things it can supply. One value, behind a comparison sign: the students above the average, the student with the highest marks. A list, behind `IN`. `NOT IN`, and why a single NULL among the values of the subquery empties the result. `EXISTS` and `NOT EXISTS`, with a subquery that is evaluated for each row separately. The messages PostgreSQL gives when a subquery returns more than its place allows. 15 practice tasks with answers. |
+| `notes/SQL_NOTES_SUBQUERIES_PART_2_CTES.pdf` | Class 12. When a subquery is enough and when a join is needed, and a subquery that contains a subquery. A subquery in the `SELECT` list: one value that is shown beside every row and can be used in a calculation. A subquery behind `FROM`: the result of a grouped query used as a table, for a figure that is computed from the figures of the groups. A first look at `WITH`, which writes such a subquery ahead of the statement and gives it a name. The messages PostgreSQL gives when an aggregate function stands where it is not accepted. 15 practice tasks with answers. |
 
 ## Class by class
 
@@ -43,6 +45,8 @@ Click the green **Code** button at the top of this page, then **Download ZIP**. 
 | 8 | Joins, part 1: `JOIN` and `ON` with two and with three tables; table aliases; `INNER JOIN`; joins with `WHERE`, `GROUP BY` and `ORDER BY`; a first look at `LEFT JOIN` | `setup/class8_setup.sql` | `snippets/class8_inclass_snippets.sql` | `SQL_NOTES_JOINS_FOUNDATIONS.pdf` |
 | 9 | Joins, part 2: `LEFT JOIN` in full; `RIGHT JOIN`; `FULL JOIN`; a condition in `ON` or in `WHERE`; a table joined to itself | `setup/class9_setup.sql` | `snippets/class9_inclass_snippets.sql` | `SQL_NOTES_JOINS_ADVANCED.pdf` |
 | 10 | Cross join and set operations: `CROSS JOIN`; `UNION ALL` and `UNION`; `INTERSECT`; `EXCEPT` | `setup/class10_setup.sql` | `snippets/class10_inclass_snippets.sql` | `SQL_NOTES_CROSS_JOIN_SET_OPERATIONS.pdf` |
+| 11 | Subqueries, part 1: a subquery in `WHERE` behind a comparison sign; `IN` and `NOT IN` with a subquery; `EXISTS` and `NOT EXISTS` | `setup/class11_setup.sql` | `snippets/class11_inclass_snippets.sql` | `SQL_NOTES_SUBQUERIES_PART_1.pdf` |
+| 12 | Subqueries, part 2: a subquery or a join; a subquery in the `SELECT` list; a subquery behind `FROM`; a first look at `WITH` | `setup/class12_setup.sql` | `snippets/class12_inclass_snippets.sql` | `SQL_NOTES_SUBQUERIES_PART_2_CTES.pdf` |
 
 ## Building the practice tables
 
@@ -50,7 +54,7 @@ Do this before you practise a class, and again whenever your tables are in a mes
 
 1. Install PostgreSQL 17 and pgAdmin 4, connect, and create the `sql_class` database. The class 1 notes take you through each step.
 2. In pgAdmin's left panel select `sql_class`, then open **Tools → Query Tool**. The title of the tab must begin with `sql_class`.
-3. In the Query Tool, use the folder icon (**Open File**) to open the setup file whose number matches the class, for example `setup/class10_setup.sql` for class 10. You can also open the file in Notepad, copy all of it, and paste it into the Query Tool.
+3. In the Query Tool, use the folder icon (**Open File**) to open the setup file whose number matches the class, for example `setup/class12_setup.sql` for class 12. You can also open the file in Notepad, copy all of it, and paste it into the Query Tool.
 4. Press **F5**. One small answer appears under Data Output. It counts the rows that were loaded, and the table below says what it should show.
 5. Right-click **Tables** and choose **Refresh**. The tables that the setup built are listed.
 
@@ -60,7 +64,7 @@ Do this before you practise a class, and again whenever your tables are in a mes
 | `class4_setup.sql` | `students` (8 rows), `courses` (4 rows, as at the end of class 3) | `students_loaded` 8, `courses_loaded` 4 |
 | `class5_setup.sql`, `class6_setup.sql`, `class7_setup.sql`, `class8_setup.sql` | `students` (12 rows; the columns `marks` and `joined_on` are new in class 5), `courses` (5 rows), `enrollments` (5 rows) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5 |
 | `class9_setup.sql` | The three tables of the line above, unchanged, and `trainers` (6 rows; new in class 9) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5, `trainers_loaded` 6 |
-| `class10_setup.sql` | The four tables of the line above, unchanged, and `branches` (4 rows; new in class 10) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5, `trainers_loaded` 6, `branches_loaded` 4 |
+| `class10_setup.sql`, `class11_setup.sql`, `class12_setup.sql` | The four tables of the line above, unchanged, and `branches` (4 rows; new in class 10) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5, `trainers_loaded` 6, `branches_loaded` 4 |
 
 Every setup file first removes what earlier classes or earlier attempts left behind, so a class always begins from the same state. You can run a setup file any number of times.
 
@@ -82,6 +86,8 @@ Go through a file in order, because later statements use what earlier ones creat
 - **Class 8.** Parts A to F are `SELECT` statements again, most of them on two or three tables at once, and no table is changed. B3 is **meant to fail**, and B4 is its correct form. C2 carries the mark TRAP: it is accepted, and four of its five lines show a name that does not belong there. C3 is the repaired form. An answer whose statement has no `ORDER BY` may list its lines in another sequence than the `Expect:` line.
 - **Class 9.** Run the setup for this class even when your tables are intact. It adds a fourth table, `trainers`, which Parts D and E read. Parts A to E are `SELECT` statements and change nothing. Parts A and B take `LEFT JOIN` from its beginning, and A2 and A3 are statements F1 and F2 of the class 8 file once more. E2 is **meant to fail**, and E3 is its correct form. B1 and B3 carry the mark TRAP: each is accepted and answers another question than the one that was put. B2 and B4 are the repaired forms.
 - **Class 10.** Run the setup for this class as well. It adds a fifth table, `branches`, which Parts A, C and E read. Nothing but `SELECT` statements again. In Parts C to E a statement is made of two `SELECT`s that are connected by `UNION` or a similar word. It has a single semicolon, at its end, and all of its lines have to be selected before F5. D1 and D3 are **meant to fail**, and D2 is the correct form of D1. B1 carries the mark TRAP: it is accepted and returns 60 lines where 5 were wanted. B2 is the repaired form. An answer whose statement has no `ORDER BY` may list its lines in another sequence than the `Expect:` line.
+- **Class 11.** No table is added. The setup rebuilds the five tables of class 10, and if yours are intact you can do without it. Parts A to D are `SELECT` statements once more. Most of them contain a second `SELECT` in brackets, the subquery. Select such a statement completely, down to its one semicolon, before F5. A2 and B2 are **meant to fail**, and A3 and B3 are their correct forms. C2 carries the mark TRAP: PostgreSQL accepts it, and Tableau, which belongs in the result, is not returned. C3 is the repaired form, and D4 finds the same course in a second way.
+- **Class 12.** No table is added, and the setup can be left out if your tables are intact. Parts A to D hold `SELECT` statements only. Part A finishes class 11. In Part C a statement has a second `SELECT` in brackets behind `FROM`, and the statement of Part D begins with the word `WITH`. Such a statement reaches from `WITH` to its one semicolon, and all of it has to be selected before F5. B1 and C2 are **meant to fail**, and B2 and C3 are their correct forms.
 - Statements that are meant to fail are marked MEANT TO FAIL in the files. From class 3 on, each class file also holds the answers to the practice tasks in the notes.
 - **Part O**, where a file has one, is optional extra practice.
 
@@ -100,7 +106,7 @@ Go through a file in order, because later statements use what earlier ones creat
 | `relation "courses" already exists` | The table was created earlier. Carry on, or run the setup file and create it again |
 | `relation "courses" does not exist` at the end of class 2 | Expected. The table was deleted one statement earlier, and this error is the proof |
 | `relation "courses" does not exist` in class 3 | The table has not been created since the setup file was last run. Run statements A3 and A4 of the class 3 file |
-| A red error on a statement marked MEANT TO FAIL | Expected. The class 3 notes (section 9), the class 4 notes (section 9), the notes of classes 6, 9 and 10 (section 8) and the notes of classes 7 and 8 (section 9) list these messages |
+| A red error on a statement marked MEANT TO FAIL | Expected. The class 3 notes (section 9), the class 4 notes (section 9), the notes of classes 6, 9 and 10 (section 8), the notes of classes 7 and 8 (section 9) and the notes of classes 11 and 12 (section 7) list these messages |
 | A course with `course_id` 9 | A statement that should have failed was typed differently and was accepted. Class 3: run `setup/class3_setup.sql`, then A3 and A4 again. Class 4: run the CATCH-UP block at the end of the class 4 file |
 | In class 3, `days_to_go` differs from the notes | Expected. It counts from today's date, so it changes every day |
 | In class 4, a statement that adds a constraint answers `could not create unique index` or `is violated by some row` | The table holds rows that break the constraint. Run the CATCH-UP block at the end of the class 4 file |
@@ -124,6 +130,15 @@ Go through a file in order, because later statements use what earlier ones creat
 | In class 10, a join answers with many times the lines it should, for instance 60 where 5 were meant | Its join condition is true for every pair of rows, usually because the same alias stands on both sides. Section 3 of the class 10 notes shows the case |
 | In class 10, a statement with `UNION ALL` answers with the lines of its first `SELECT` alone | The selection ended above `UNION ALL`. Select every line of the statement, down to the semicolon |
 | In class 10, `syntax error at or near "UNION"` | A semicolon or an `ORDER BY` stands in front of the word `UNION`. Each of them is written once, after the last `SELECT` |
-| Another red error message | See section 7 of the class 2 notes, section 9 of the notes for class 3, 4, 5, 7 or 8, or section 8 of the notes for class 6, 9 or 10 |
+| In class 11, a statement with `NOT IN` returns no lines, and no error either | A NULL is among the values that the subquery returns. Add `IS NOT NULL` to the subquery, or write the condition with `NOT EXISTS`. Section 4 of the class 11 notes explains it |
+| In class 11, `more than one row returned by a subquery used as an expression` on a statement that is not marked MEANT TO FAIL | The subquery stands behind `=`, `>` or `<` and returns several rows. Use `IN` where an equals sign stands, or give the subquery a `WHERE` that leaves one row |
+| In class 11, `syntax error at or near "SELECT"` or `syntax error at or near ";"` | The brackets round a subquery are missing or not closed, or the selection ended above the closing bracket. Select every line of the statement, down to the semicolon |
+| In class 11, `missing FROM-clause entry for table "s"` | Only the subquery of an `EXISTS` statement was selected. It uses the alias `s` of the query around it and cannot run alone. Select the complete statement |
+| In class 11, a statement with `EXISTS` other than D1 returns all 12 students | The condition inside the subquery does not refer to the query around it, or its columns have no alias in front. Write it as `e.student_id = s.student_id` |
+| In class 12, `must appear in the GROUP BY clause or be used in an aggregate function` on a statement that is not marked MEANT TO FAIL | An aggregate function stands in the column list beside ordinary columns. Put it into a subquery of its own, in brackets |
+| In class 12, `aggregate function calls cannot be nested` on a statement that is not marked MEANT TO FAIL | One aggregate function is written inside another. Put the grouped query behind `FROM`, in brackets, and apply the second function to its result |
+| In class 12, `column "city_average" does not exist` | The column was given no name inside the brackets. Write `AS city_average` there |
+| In class 12, `relation "city_marks" does not exist` or `syntax error at end of input` | Only a part of a statement that begins with `WITH` was selected. Select it from `WITH` down to the semicolon |
+| Another red error message | See section 7 of the notes for class 2, 11 or 12, section 9 of the notes for class 3, 4, 5, 7 or 8, or section 8 of the notes for class 6, 9 or 10 |
 | Nothing seems to happen after F5 | Look at the **Data Output** tab. The Messages tab only reports the status |
 | An answer differs from its `Expect:` line | Run the setup file to put the tables back, then run that part of the class file again from its first statement |
