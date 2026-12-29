@@ -2,7 +2,7 @@
 
 PostgreSQL 17 · pgAdmin 4 · database name: `sql_class`
 
-Files are added class by class. **Classes 1 to 14 are here now.**
+Files are added class by class. **Classes 1 to 15 are here now.**
 
 ## Download everything
 
@@ -32,6 +32,7 @@ Click the green **Code** button at the top of this page, then **Download ZIP**. 
 | `notes/SQL_NOTES_SUBQUERIES_PART_2_CTES.pdf` | Class 12. When a subquery is enough and when a join is needed, and a subquery that contains a subquery. A subquery in the `SELECT` list: one value that is shown beside every row and can be used in a calculation. A subquery behind `FROM`: the result of a grouped query used as a table, for a figure that is computed from the figures of the groups. A first look at `WITH`, which writes such a subquery ahead of the statement and gives it a name. The messages PostgreSQL gives when an aggregate function stands where it is not accepted. 15 practice tasks with answers. |
 | `notes/SQL_NOTES_CTES_RANKING.pdf` | Class 13. A CTE joined to a table, several CTEs in one `WITH`, and a CTE that reads another. Then the first window functions: `ROW_NUMBER` with an `OVER` clause, which states the position of every row in a sorted result; why such a number cannot be tested in `WHERE`, and how a CTE gets round that; `RANK` and `DENSE_RANK` for rows with equal values. The messages PostgreSQL gives when a `WITH` statement or a window function is written wrongly. 15 practice tasks with answers. |
 | `notes/SQL_NOTES_WINDOW_FUNCTIONS_ANALYTICS.pdf` | Class 14. `PARTITION BY` in an `OVER` clause: a window function computed for each group of rows by itself, how that differs from `GROUP BY`, and how to fetch the first row of every group. `LAG` and `LEAD`, which supply the value of the preceding or the following row, and calculations with such values. `PARTITION BY` and `ORDER BY` in one `OVER` clause. The messages PostgreSQL gives when an `OVER` clause is written wrongly. 15 practice tasks with answers. |
+| `notes/SQL_NOTES_TRANSACTIONS.pdf` | Class 15. The first statements since class 4 that alter the tables. `UPDATE` with `SET` and `WHERE`, and the row count it reports; `DELETE`, and why a row that other rows refer to cannot be deleted. Then transactions: `BEGIN` and `ROLLBACK` for changes that can be discarded, `BEGIN` and `COMMIT` for several statements that are stored together, and what PostgreSQL does when a statement inside a transaction is refused. The messages that an `UPDATE`, a `DELETE` or a transaction can give. 15 practice tasks with answers. |
 
 ## Class by class
 
@@ -51,6 +52,7 @@ Click the green **Code** button at the top of this page, then **Download ZIP**. 
 | 12 | Subqueries, part 2: a subquery or a join; a subquery in the `SELECT` list; a subquery behind `FROM`; a first look at `WITH` | `setup/class12_setup.sql` | `snippets/class12_inclass_snippets.sql` | `SQL_NOTES_SUBQUERIES_PART_2_CTES.pdf` |
 | 13 | CTEs continued, and ranking: a CTE in a join; several CTEs in one `WITH`; `ROW_NUMBER`, `RANK` and `DENSE_RANK` with `OVER (ORDER BY …)`; filtering on a window function through a CTE | `setup/class13_setup.sql` | `snippets/class13_inclass_snippets.sql` | `SQL_NOTES_CTES_RANKING.pdf` |
 | 14 | Window functions, part 2: `PARTITION BY`; `LAG` and `LEAD`; `PARTITION BY` together with `ORDER BY` | `setup/class14_setup.sql` | `snippets/class14_inclass_snippets.sql` | `SQL_NOTES_WINDOW_FUNCTIONS_ANALYTICS.pdf` |
+| 15 | Transactions and error control: `UPDATE` and `DELETE`; `BEGIN` with `ROLLBACK`; `BEGIN` with `COMMIT`; a statement that is refused inside a transaction | `setup/class15_setup.sql` | `snippets/class15_inclass_snippets.sql` | `SQL_NOTES_TRANSACTIONS.pdf` |
 
 ## Building the practice tables
 
@@ -58,7 +60,7 @@ Do this before you practise a class, and again whenever your tables are in a mes
 
 1. Install PostgreSQL 17 and pgAdmin 4, connect, and create the `sql_class` database. The class 1 notes take you through each step.
 2. In pgAdmin's left panel select `sql_class`, then open **Tools → Query Tool**. The title of the tab must begin with `sql_class`.
-3. In the Query Tool, use the folder icon (**Open File**) to open the setup file whose number matches the class, for example `setup/class14_setup.sql` for class 14. You can also open the file in Notepad, copy all of it, and paste it into the Query Tool.
+3. In the Query Tool, use the folder icon (**Open File**) to open the setup file whose number matches the class, for example `setup/class15_setup.sql` for class 15. You can also open the file in Notepad, copy all of it, and paste it into the Query Tool.
 4. Press **F5**. One small answer appears under Data Output. It counts the rows that were loaded, and the table below says what it should show.
 5. Right-click **Tables** and choose **Refresh**. The tables that the setup built are listed.
 
@@ -68,7 +70,7 @@ Do this before you practise a class, and again whenever your tables are in a mes
 | `class4_setup.sql` | `students` (8 rows), `courses` (4 rows, as at the end of class 3) | `students_loaded` 8, `courses_loaded` 4 |
 | `class5_setup.sql`, `class6_setup.sql`, `class7_setup.sql`, `class8_setup.sql` | `students` (12 rows; the columns `marks` and `joined_on` are new in class 5), `courses` (5 rows), `enrollments` (5 rows) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5 |
 | `class9_setup.sql` | The three tables of the line above, unchanged, and `trainers` (6 rows; new in class 9) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5, `trainers_loaded` 6 |
-| `class10_setup.sql`, `class11_setup.sql`, `class12_setup.sql`, `class13_setup.sql`, `class14_setup.sql` | The four tables of the line above, unchanged, and `branches` (4 rows; new in class 10) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5, `trainers_loaded` 6, `branches_loaded` 4 |
+| `class10_setup.sql`, `class11_setup.sql`, `class12_setup.sql`, `class13_setup.sql`, `class14_setup.sql`, `class15_setup.sql` | The four tables of the line above, unchanged, and `branches` (4 rows; new in class 10) | `students_loaded` 12, `courses_loaded` 5, `enrollments_loaded` 5, `trainers_loaded` 6, `branches_loaded` 4 |
 
 Every setup file first removes what earlier classes or earlier attempts left behind, so a class always begins from the same state. You can run a setup file any number of times.
 
@@ -94,6 +96,7 @@ Go through a file in order, because later statements use what earlier ones creat
 - **Class 12.** No table is added, and the setup can be left out if your tables are intact. Parts A to D hold `SELECT` statements only. Part A finishes class 11. In Part C a statement has a second `SELECT` in brackets behind `FROM`, and the statement of Part D begins with the word `WITH`. Such a statement reaches from `WITH` to its one semicolon, and all of it has to be selected before F5. B1 and C2 are **meant to fail**, and B2 and C3 are their correct forms.
 - **Class 13.** No table is added, and the setup can be left out if your tables are intact. Parts A and B carry on from class 12: apart from A2, each of their statements begins with `WITH`. Parts C to E write a number beside every line of a result. A2 and D1 are **meant to fail**. A2 has no repaired form: it shows that a name defined with `WITH` is gone once its statement has ended. D2 is the correct form of D1. In E1 two students of the same age get the numbers 3 and 4, and which of them gets the 3 may differ on your computer.
 - **Class 14.** Again no new table, and again nothing is changed. Many statements have brackets behind `OVER` that run over two lines, so select each statement down to its semicolon. A2 is **meant to fail**, and A3 is its correct form. An empty cell in a column made with `LAG` or `LEAD` is expected wherever a line has no line before it or after it.
+- **Class 15.** This is the first class file since class 4 that changes the tables. Run the setup for this class even when your tables are intact, and run every statement once only: a statement that is run twice changes the rows twice. A statement that changes rows shows no grid. Its answer is a word and a figure in the **Messages** tab, such as `UPDATE 1`, and its `Expect:` line begins with the word Messages. Select each statement down to its semicolon. If the line with `WHERE` is left out, every row of the table is changed. Parts C, D and E each contain a `BEGIN`, and each has to be gone through from its first statement to its last. B3, E5 and E6 are **meant to fail**. A4 and C3 carry the mark TRAP: both are accepted, A4 changes no row, and C3 changes all twelve. When you are lost, run the single word `ROLLBACK;` and then the setup.
 - Statements that are meant to fail are marked MEANT TO FAIL in the files. From class 3 on, each class file also holds the answers to the practice tasks in the notes.
 - **Part O**, where a file has one, is optional extra practice.
 
@@ -112,7 +115,7 @@ Go through a file in order, because later statements use what earlier ones creat
 | `relation "courses" already exists` | The table was created earlier. Carry on, or run the setup file and create it again |
 | `relation "courses" does not exist` at the end of class 2 | Expected. The table was deleted one statement earlier, and this error is the proof |
 | `relation "courses" does not exist` in class 3 | The table has not been created since the setup file was last run. Run statements A3 and A4 of the class 3 file |
-| A red error on a statement marked MEANT TO FAIL | Expected. The class 3 notes (section 9), the class 4 notes (section 9), the notes of classes 6, 9, 10 and 13 (section 8), the notes of classes 7 and 8 (section 9) and the notes of classes 11, 12 and 14 (section 7) list these messages |
+| A red error on a statement marked MEANT TO FAIL | Expected. The class 3 notes (section 9), the class 4 notes (section 9), the notes of classes 6, 9, 10, 13 and 15 (section 8), the notes of classes 7 and 8 (section 9) and the notes of classes 11, 12 and 14 (section 7) list these messages |
 | A course with `course_id` 9 | A statement that should have failed was typed differently and was accepted. Class 3: run `setup/class3_setup.sql`, then A3 and A4 again. Class 4: run the CATCH-UP block at the end of the class 4 file |
 | In class 3, `days_to_go` differs from the notes | Expected. It counts from today's date, so it changes every day |
 | In class 4, a statement that adds a constraint answers `could not create unique index` or `is violated by some row` | The table holds rows that break the constraint. Run the CATCH-UP block at the end of the class 4 file |
@@ -151,6 +154,11 @@ Go through a file in order, because later statements use what earlier ones creat
 | In class 14, `syntax error at or near "ORDER"` or `at or near "PARTITION"` | Inside the brackets behind `OVER`, `PARTITION BY` comes first and `ORDER BY` second, and no comma stands between them |
 | In class 14, the numbers inside a city do not begin at 1, or a line is compared with a line of another city | `PARTITION BY` is missing in the brackets behind `OVER` |
 | In class 14, the first or the last cell of a column made with `LAG` or `LEAD` is empty | Expected. The first line has no line before it, and the last has none after it |
-| Another red error message | See section 7 of the notes for class 2, 11, 12 or 14, section 9 of the notes for class 3, 4, 5, 7 or 8, or section 8 of the notes for class 6, 9, 10 or 13 |
-| Nothing seems to happen after F5 | Look at the **Data Output** tab. The Messages tab only reports the status |
+| In class 15, `current transaction is aborted, commands ignored until end of transaction block` on a statement other than E6 | A statement failed after a `BEGIN`, and that transaction is still open. Run `ROLLBACK;`, then go through the part again from its first statement |
+| In class 15, the Messages tab shows `UPDATE 12` where `UPDATE 1` was expected | The line with `WHERE` was not selected, and every row was changed. Run `ROLLBACK;` and then `setup/class15_setup.sql` |
+| In class 15, a fee or a number of seats differs from its `Expect:` line | A statement was run twice. Run `ROLLBACK;` and the setup, then go through the part again |
+| In class 15, `UPDATE 0` or `DELETE 0` on a statement other than A4 | The condition behind `WHERE` fits no row. Compare the number or the spelling with the table |
+| In class 15, the line `WARNING: there is no transaction in progress` | `COMMIT` or `ROLLBACK` was run while no transaction was open. Expected in D7. Elsewhere it does no harm, and nothing has to be done |
+| Another red error message | See section 7 of the notes for class 2, 11, 12 or 14, section 9 of the notes for class 3, 4, 5, 7 or 8, or section 8 of the notes for class 6, 9, 10, 13 or 15 |
+| Nothing seems to happen after F5 | Look at the **Data Output** tab. The Messages tab only reports the status. Class 15 is the exception: a statement that changes rows shows no grid, and its answer is in the Messages tab |
 | An answer differs from its `Expect:` line | Run the setup file to put the tables back, then run that part of the class file again from its first statement |
